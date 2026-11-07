@@ -48,7 +48,7 @@ pub(crate) fn playlist_parse_key(
     }
 
     KeyCode::BackTab => {
-      Some(AppAction::SetFocusAndTabIndex { focus: AppFocus::HomeHistory, tab_index: 0 })
+      Some(AppAction::SetFocus { focus: AppFocus::HomeHistory })
     }
 
     _ => None
@@ -76,7 +76,7 @@ pub(crate) fn history_parse_key(
     }
 
     KeyCode::Tab => {
-      Some(AppAction::SetFocusAndTabIndex { focus: AppFocus::HomePlaylists, tab_index: 1 })
+      Some(AppAction::SetFocus { focus: AppFocus::HomePlaylists })
     }
 
     _ => None

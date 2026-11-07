@@ -375,13 +375,38 @@ impl App {
     let tx = self.action_tx.clone();
 
     if let Some(app_action) = match self.command.as_str() {
-      "q" | "quit" => Some(AppAction::Quit),
-
-      "next"   => Some(AppAction::Next),
-      "prev"   => Some(AppAction::Prev),
-      "resume" => Some(AppAction::Resume),
-      "pause"  => Some(AppAction::Pause),
-
+      "quit" | "q" => {
+        Some(AppAction::Quit)
+      },
+      "next" | "n" => {
+        Some(AppAction::Next)
+      },
+      "prev" | "p" => {
+        Some(AppAction::Prev)
+      },
+      "resume" | "rs" => {
+        Some(AppAction::Resume)
+      },
+      "pause" | "ps" => {
+        Some(AppAction::Pause)
+      },
+      "help" | "h" => {
+        Some(AppAction::Info(
+         "next, prev, resume, pause, player, search, queue, home".to_string()
+        ))
+      },
+      "player" | "pl" => {
+        Some(AppAction::SetFocus { focus: AppFocus::Player })
+      },
+      "search" | "s" => {
+        Some(AppAction::SetFocus { focus: AppFocus::Search })
+      },
+      "queue" | "qu" => {
+        Some(AppAction::SetFocus { focus: AppFocus::Queue })
+      },
+      "home" | "h" => {
+        Some(AppAction::SetFocus { focus: AppFocus::Home })
+      },
       _ => None
     }
     {

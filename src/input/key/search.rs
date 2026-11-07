@@ -48,7 +48,7 @@ pub(crate) fn track_parse_key(
     }
 
     KeyCode::Tab => {
-      Some(AppAction::SetFocusAndTabIndex { focus: AppFocus::SearchArtist, tab_index: 1 })
+      Some(AppAction::SetFocus { focus: AppFocus::SearchArtist })
     }
 
     _ => None
@@ -64,11 +64,11 @@ pub(crate) fn artist_parse_key(
     }
 
     KeyCode::Tab => {
-      Some(AppAction::SetFocusAndTabIndex { focus: AppFocus::SearchAlbum, tab_index: 2 })
+      Some(AppAction::SetFocus { focus: AppFocus::SearchAlbum })
     }
 
     KeyCode::BackTab => {
-      Some(AppAction::SetFocusAndTabIndex { focus: AppFocus::SearchTrack, tab_index: 0 })
+      Some(AppAction::SetFocus { focus: AppFocus::SearchTrack })
     }
 
     _ => None
@@ -84,11 +84,11 @@ pub(crate) fn album_parse_key(
     }
 
     KeyCode::Tab => {
-      Some(AppAction::SetFocusAndTabIndex { focus: AppFocus::SearchPlaylist, tab_index: 3 })
+      Some(AppAction::SetFocus { focus: AppFocus::SearchPlaylist })
     }
 
     KeyCode::BackTab => {
-      Some(AppAction::SetFocusAndTabIndex { focus: AppFocus::SearchArtist, tab_index: 1 })
+      Some(AppAction::SetFocus { focus: AppFocus::SearchArtist })
     }
 
     _ => None
@@ -100,7 +100,7 @@ pub(crate) fn playlist_parse_key(
 ) -> Option<AppAction> {
   match key.code {
     KeyCode::BackTab => {
-      Some(AppAction::SetFocusAndTabIndex { focus: AppFocus::SearchAlbum, tab_index: 2 })
+      Some(AppAction::SetFocus { focus: AppFocus::SearchAlbum })
     }
 
     _ => None

@@ -106,8 +106,6 @@ pub enum AppAction {
   SetWindow { window: AppWindow },
   SetFocus  { focus:  AppFocus  },
 
-  SetFocusAndTabIndex { focus: AppFocus, tab_index: usize },
-
   Error(String),
   Info(String),
 }
@@ -404,11 +402,6 @@ impl App {
 
       AppAction::SetFocus { focus } => {
         self.set_focus(focus);
-      }
-
-      AppAction::SetFocusAndTabIndex { focus, tab_index } => {
-        self.set_focus(focus);
-        self.tab_index = tab_index;
       }
     }
   }

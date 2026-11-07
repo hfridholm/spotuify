@@ -221,6 +221,11 @@ impl App {
       self.set_window(focus_window);
     }
 
+    // Show queue if it's the focus
+    if focus.is(AppFocus::Queue) && !self.show_queue {
+      self.show_queue = true;
+    }
+
     // Update tab_index to correspond to the current focus
     self.tab_index = match focus {
       AppFocus::HomeHistory
