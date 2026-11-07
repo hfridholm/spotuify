@@ -161,10 +161,17 @@ impl Widget for &mut App {
       queue_area,
       right_area,
     ] =
-      Layout::horizontal([
-        Constraint::Percentage(20),
-        Constraint::Percentage(80),
-      ])
+      if self.show_queue {
+        Layout::horizontal([
+          Constraint::Percentage(20),
+          Constraint::Percentage(80),
+        ])
+      } else {
+        Layout::horizontal([
+          Constraint::Percentage(0),
+          Constraint::Percentage(100),
+        ])
+      }
       .areas(main_area);
 
     let [ navbar_area, window_area ] = Layout::default()

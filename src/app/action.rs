@@ -65,6 +65,7 @@ pub enum AppAction {
 
   ToggleShuffle,
   ToggleRepeat,
+  ToggleQueue,
 
   QueueNext { count: usize },
   QueuePrev { count: usize },
@@ -229,6 +230,14 @@ impl App {
 
       AppAction::ToggleRepeat => {
         self.spawn_repeat();
+      }
+
+      AppAction::ToggleQueue => {
+        self.show_queue = !self.show_queue;
+
+        if self.focus.is(AppFocus::Queue) {
+          self.focus = AppFocus::Player;
+        }
       }
 
       AppAction::TableNext { count } => {

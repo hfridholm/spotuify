@@ -46,6 +46,10 @@ pub(crate) fn parse_action(
       return Some(AppAction::SetFocus { focus: AppFocus::Player })
     }
 
+    InputAction::ToggleQueue => {
+      return Some(AppAction::ToggleQueue);
+    }
+
     _ => {}
   }
 

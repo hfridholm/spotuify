@@ -61,8 +61,10 @@ pub struct App {
   pub(crate) user_playlists: Playlists,
 
   pub(crate) player: Player,
-  pub(crate) queue: Option<Queue>,
   pub(crate) history: Option<History>,
+
+  pub(crate) queue:      Option<Queue>,
+  pub(crate) show_queue: bool,
 
   pub(crate) search: Search,
   pub(crate) search_buffer: String,
@@ -109,7 +111,9 @@ impl App {
       last_player_update: std::time::Instant::now(),
 
       history: None,
-      queue:   None,
+
+      queue:      None,
+      show_queue: false,
 
       search: Search::default(),
       search_buffer: String::default(),

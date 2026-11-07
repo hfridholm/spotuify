@@ -128,6 +128,7 @@ pub enum InputAction {
   MoveRight { count: usize },
   MoveTop,
   MoveBottom,
+  ToggleQueue,
 }
 
 #[derive(Debug, Clone, PartialEq, Eq)]
@@ -227,15 +228,16 @@ impl InputBuffer {
     };
 
     match chars.as_str() {
-      "j"  => InputStatus::Complete(InputAction::MoveDown  { count }),
-      "k"  => InputStatus::Complete(InputAction::MoveUp    { count }),
-      "h"  => InputStatus::Complete(InputAction::MoveLeft  { count }),
-      "l"  => InputStatus::Complete(InputAction::MoveRight { count }),
-      "H"  => InputStatus::Complete(InputAction::MoveTop),
-      "L"  => InputStatus::Complete(InputAction::MoveBottom),
-      "gg" => InputStatus::Complete(InputAction::JumpTop),
-      "G"  => InputStatus::Complete(InputAction::JumpBottom),
-      _ if ["gg", "dd", "j", "k"]
+      "j"   => InputStatus::Complete(InputAction::MoveDown  { count }),
+      "k"   => InputStatus::Complete(InputAction::MoveUp    { count }),
+      "h"   => InputStatus::Complete(InputAction::MoveLeft  { count }),
+      "l"   => InputStatus::Complete(InputAction::MoveRight { count }),
+      "H"   => InputStatus::Complete(InputAction::MoveTop),
+      "L"   => InputStatus::Complete(InputAction::MoveBottom),
+      "gg"  => InputStatus::Complete(InputAction::JumpTop),
+      "G"   => InputStatus::Complete(InputAction::JumpBottom),
+      " ee" => InputStatus::Complete(InputAction::ToggleQueue),
+      _ if ["gg", "dd", "j", "k", " ee"]
         .iter()
         .any(|cmd| cmd.starts_with(chars.as_str())) =>
       {
@@ -253,6 +255,7 @@ impl InputBuffer {
 
     for key in &self.keys {
       match key.code {
+        KeyCode::Char(' ') => string.push_str("_"),
         KeyCode::Char(c)   => string.push(c),
         KeyCode::Esc       => string.push_str("<Esc>"),
         KeyCode::Enter     => string.push_str("<Enter>"),

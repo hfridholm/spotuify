@@ -34,7 +34,7 @@ impl App {
     let instructions = match self.focus {
       AppFocus::Player => {
         Line::from(
-          "_ Pause/Resume | ↵ Refresh | h/← Previous | l/→ Next | ↑/↓ Volume | m Mute | s Shuffle | r Repeat",
+          "↵ Pause/Resume | h/← Previous | l/→ Next | ↑/↓ Volume | m Mute | s Shuffle | r Repeat",
         )
       }
 

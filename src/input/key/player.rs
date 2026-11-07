@@ -18,10 +18,6 @@ pub(crate) fn parse_key(
 ) -> Option<AppAction> {
   match key.code {
     KeyCode::Enter => {
-      Some(AppAction::Refresh)
-    }
-
-    KeyCode::Char(' ') => {
       Some(AppAction::PauseResume)
     }
 
