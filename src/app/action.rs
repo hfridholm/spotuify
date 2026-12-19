@@ -11,7 +11,8 @@ use crate::api::{
   Search,
   SimplifiedTracks,
   SpotifyApi,
-  User
+  User,
+  Playlists,
 };
 
 use super::{
@@ -48,7 +49,6 @@ pub enum AppAction {
   Left,
 
   NavbarEnter,
-  EnterHome,
 
   ListNext { count: usize, max: usize },
   ListPrev { count: usize },
@@ -99,6 +99,7 @@ pub enum AppAction {
   PlayerUpdated  { player:  Player  },
   QueueUpdated   { queue:   Queue   },
   UserUpdated    { user:    User    },
+  PlaylistsUpdated { playlists: Playlists },
   /*
   HistoryUpdated { history: History },
   */
@@ -157,10 +158,6 @@ impl App {
 
       AppAction::Up | AppAction::Down | AppAction::Right | AppAction::Left => {
         self.move_focus(action);
-      }
-
-      AppAction::EnterHome => {
-        self.spawn_fetch_user();
       }
 
       AppAction::NavbarEnter => {
@@ -320,6 +317,10 @@ impl App {
 
       AppAction::UserUpdated { user } => {
         self.user = user;
+      }
+
+      AppAction::PlaylistsUpdated { playlists } => {
+        self.user_playlists = playlists;
       }
 
       AppAction::ApiUpdated { api } => {

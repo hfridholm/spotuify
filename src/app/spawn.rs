@@ -17,8 +17,8 @@ use super::{
 impl App {
   pub(crate) fn spawn_pause(&self) {
     let spotify = self.spotify.clone();
-    let player = self.player.clone();
-    let tx = self.action_tx.clone();
+    let tx      = self.action_tx.clone();
+    let player  = self.player.clone();
 
     tokio::spawn(async move {
       if let Err(error) = spotify.pause(&player).await {
@@ -30,15 +30,34 @@ impl App {
     });
   }
 
-  pub(crate) fn spawn_fetch_user(&self) {
+  pub(crate) fn spawn_refresh_home(&self) {
     let spotify = self.spotify.clone();
-    let tx = self.action_tx.clone();
+    let tx      = self.action_tx.clone();
 
     tokio::spawn(async move {
       match spotify.get_user().await {
         Ok(user) => {
           let _ = tx.send(
             AppAction::UserUpdated { user }
+          );
+        }
+        Err(err) => {
+          let _ = tx.send(
+            AppAction::Error(err.to_string())
+          );
+          return;
+        }
+      }
+    });
+
+    let spotify = self.spotify.clone();
+    let tx      = self.action_tx.clone();
+
+    tokio::spawn(async move {
+      match spotify.get_user_playlists().await {
+        Ok(playlists) => {
+          let _ = tx.send(
+            AppAction::PlaylistsUpdated { playlists }
           );
         }
         Err(err) => {
@@ -85,7 +104,7 @@ impl App {
 
   pub(crate) fn spawn_initialize(&self) {
     let spotify = self.spotify.clone();
-    let tx = self.action_tx.clone();
+    let tx      = self.action_tx.clone();
 
     tokio::spawn(async move {
       // 1. Initialize the API if needed.
@@ -109,8 +128,8 @@ impl App {
 
       // 2. Fetch player, queue and user concurrently.
       let tx_player = tx.clone();
-      let tx_queue = tx.clone();
-      let tx_user = tx.clone();
+      let tx_queue  = tx.clone();
+      let tx_user   = tx.clone();
 
       let player_task = async {
         match spotify.get_player().await {
@@ -151,7 +170,7 @@ impl App {
 
   pub(crate) fn spawn_refresh(&self) {
     let spotify = self.spotify.clone();
-    let tx = self.action_tx.clone();
+    let tx      = self.action_tx.clone();
 
     tokio::spawn(async move {
       // 1. Initialize the API if needed.
@@ -175,7 +194,7 @@ impl App {
 
       // 2. Fetch player and queue concurrently.
       let tx_player = tx.clone();
-      let tx_queue = tx.clone();
+      let tx_queue  = tx.clone();
 
       let player_task = async {
         match spotify.get_player().await {
@@ -201,12 +220,20 @@ impl App {
 
       tokio::join!(player_task, queue_task);
     });
+
+    // Refresh window
+    match self.window {
+      AppWindow::Home => {
+        self.spawn_refresh_home();
+      }
+      _ => {}
+    }
   }
 
   pub(crate) fn spawn_resume(&self) {
     let spotify = self.spotify.clone();
-    let player = self.player.clone();
-    let tx = self.action_tx.clone();
+    let tx      = self.action_tx.clone();
+    let player  = self.player.clone();
 
     tokio::spawn(async move {
       if let Err(error) = spotify.resume(&player).await {
@@ -222,8 +249,8 @@ impl App {
 
   pub(crate) fn spawn_next(&self) {
     let spotify = self.spotify.clone();
-    let player = self.player.clone();
-    let tx = self.action_tx.clone();
+    let tx      = self.action_tx.clone();
+    let player  = self.player.clone();
 
     tokio::spawn(async move {
       if let Err(error) = spotify.next(&player).await {
@@ -239,8 +266,8 @@ impl App {
 
   pub(crate) fn spawn_prev(&self) {
     let spotify = self.spotify.clone();
-    let player = self.player.clone();
-    let tx = self.action_tx.clone();
+    let tx      = self.action_tx.clone();
+    let player  = self.player.clone();
 
     tokio::spawn(async move {
       if let Err(error) = spotify.prev(&player).await {
@@ -277,8 +304,8 @@ impl App {
 
   pub(crate) fn spawn_volume(&self, volume: u8) {
     let spotify = self.spotify.clone();
-    let player = self.player.clone();
-    let tx = self.action_tx.clone();
+    let tx      = self.action_tx.clone();
+    let player  = self.player.clone();
 
     tokio::spawn(async move {
       if let Err(error) = spotify.volume(&player, volume).await {
@@ -294,8 +321,8 @@ impl App {
 
   pub(crate) fn spawn_shuffle(&self) {
     let spotify = self.spotify.clone();
-    let player = self.player.clone();
-    let tx = self.action_tx.clone();
+    let tx      = self.action_tx.clone();
+    let player  = self.player.clone();
 
     tokio::spawn(async move {
       if let Err(error) = spotify.shuffle(&player).await {
@@ -311,8 +338,8 @@ impl App {
 
   pub(crate) fn spawn_repeat(&self) {
     let spotify = self.spotify.clone();
-    let player = self.player.clone();
-    let tx = self.action_tx.clone();
+    let tx      = self.action_tx.clone();
+    let player  = self.player.clone();
 
     tokio::spawn(async move {
       if let Err(error) = spotify.repeat(&player).await {
@@ -349,8 +376,8 @@ impl App {
       .unwrap_or_default();
 
     let spotify = self.spotify.clone();
-    let player = self.player.clone();
-    let tx = self.action_tx.clone();
+    let tx      = self.action_tx.clone();
+    let player  = self.player.clone();
 
     tokio::spawn(async move {
       if let Err(error) = spotify.play(
@@ -391,8 +418,8 @@ impl App {
       .unwrap_or_default();
 
     let spotify = self.spotify.clone();
-    let player = self.player.clone();
-    let tx = self.action_tx.clone();
+    let tx      = self.action_tx.clone();
+    let player  = self.player.clone();
 
     tokio::spawn(async move {
       if let Err(error) = spotify.play(
@@ -430,8 +457,8 @@ impl App {
       .unwrap_or_default();
 
     let spotify = self.spotify.clone();
-    let player = self.player.clone();
-    let tx = self.action_tx.clone();
+    let tx      = self.action_tx.clone();
+    let player  = self.player.clone();
 
     let _ = tx.send(
       AppAction::Info(format!("Playing: {}", track.name.to_string()))
@@ -473,8 +500,8 @@ impl App {
     let track_uri = track.uri.clone();
 
     let spotify = self.spotify.clone();
-    let player = self.player.clone();
-    let tx = self.action_tx.clone();
+    let tx      = self.action_tx.clone();
+    let player  = self.player.clone();
 
     tokio::spawn(async move {
       if let Err(error) = spotify.queue(&player, &track_uri).await {
@@ -490,8 +517,8 @@ impl App {
 
   pub(crate) fn spawn_search(&self) {
     let spotify = self.spotify.clone();
-    let tx = self.action_tx.clone();
-    let query = self.search_buffer.clone();
+    let tx      = self.action_tx.clone();
+    let query   = self.search_buffer.clone();
 
     tokio::spawn(async move {
       match spotify.get_search(&query).await {

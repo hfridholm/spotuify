@@ -268,6 +268,10 @@ impl SpotifyApi {
     User::get(&self).await
   }
 
+  pub async fn get_user_playlists(&self) -> Result<Playlists, Error> {
+    Playlists::get_current_users(&self).await
+  }
+
   pub async fn pause(&self, player: &Player) -> Result<(), Error> {
     player.pause(
       &self.client,
@@ -540,7 +544,17 @@ pub struct Owner {
 #[derive(Default, Debug, Clone, Deserialize)]
 pub struct PlaylistItems {
   pub href:  String,
+  pub limit: u32,
   pub total: u32,
+  pub items: Vec<PlaylistTrackObject>,
+}
+
+// Sub-struct for getting items in playlist
+#[derive(Default, Debug, Clone, Deserialize)]
+pub struct PlaylistTrackObject {
+  pub added_at: String,
+  pub is_local: bool,
+  pub item:     Option<Track>,
 }
 
 // ============================================================================

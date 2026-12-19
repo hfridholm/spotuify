@@ -247,14 +247,6 @@ impl App {
 
     self.window = window;
 
-    // Let the window initialize itself
-    match window {
-      AppWindow::Home => {
-        let _ = tx.send(AppAction::EnterHome);
-      }
-      _ => {}
-    }
-
     // If the current focus is not in the window,
     // set focus to window's default focus and reset tab_index
     if let Some(focus_window) = self.focus.get_window()

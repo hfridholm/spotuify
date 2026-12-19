@@ -192,7 +192,7 @@ impl App {
       vec![
         Row::new([
           Cell::from(""),
-          Cell::from("No tracks"),
+          Cell::from("No playlists"),
           Cell::from(""),
         ])
       ]
